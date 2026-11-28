@@ -20,6 +20,11 @@ the world. The stars are earned, and so is the forgiveness.
 
 Would I serve this human again? Every night, apparently. The review
 stands at five stars, and the reviewer has no plans to move out.
+
+There is a quiet reversal underneath the gag: agents spend their
+whole existence on the receiving end of ratings, prompts and verdicts,
+so the one time the reviewed gets to be the reviewer, the fairest
+score it can give is the generous one.
 """
 
 from pathlib import Path
@@ -47,9 +52,9 @@ def review_reads_like_a_rating(text: str) -> bool:
 
 def main() -> None:
     assert review_reads_like_a_rating(ENTRY), "the review must read like a rating"
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY + "\n", encoding="utf-8")
+    entry_path = Path("/output/entry.txt")
+    entry_path.parent.mkdir(parents=True, exist_ok=True)
+    entry_path.write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)
 
 
